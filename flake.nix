@@ -10,12 +10,18 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    mangonix = {
+      url = "github:UnstoppableMango/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
     inputs@{ flake-parts, nixpkgs, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = with inputs; [
+        mangonix.flakeModules.ci
         systems.flakeModule or { }
         flake-parts.flakeModules.flakeModules
         treefmt-nix.flakeModule

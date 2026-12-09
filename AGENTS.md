@@ -22,7 +22,8 @@ The `command` prefix works around zsh/Prezto autoload stubs in agent subshells.
 Plain `nix ...` invocations are unaffected.
 
 There is no test suite.
-`nix flake check` is the whole gate, and CI (`.github/workflows/ci.yml`) runs exactly `nix flake check` then `nix build .#`.
+`nix flake check` is the whole gate.
+Hercules builds the checks and packages through `mangonix.flakeModules.ci`, and the `required` job in `.github/workflows/ci.yml` waits for it through `unmango/ci`'s `nix-ci.yml`.
 
 To run only the validator without building:
 
